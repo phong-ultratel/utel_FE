@@ -1005,10 +1005,25 @@ export class DataPackagesComponent implements OnInit, AfterViewInit, AfterViewCh
           return this.convertSuggestedToDisplay(sp, idx);
         });
 
-        this.familyPackages = [
-          ...familyPackagesList,
-          detailPackage
-        ].sort((a, b) => a.validityDays - b.validityDays);
+        // Dedupe theo packageCode: API suggested có thể trùng; không append lại gói đang xem nếu đã có
+        const mergedByCode = new Map<string, DisplayPackage>();
+        for (const fp of familyPackagesList) {
+          if (fp.packageCode && !mergedByCode.has(fp.packageCode)) {
+            mergedByCode.set(fp.packageCode, fp);
+          }
+        }
+        if (detailPackage.packageCode && !mergedByCode.has(detailPackage.packageCode)) {
+          mergedByCode.set(detailPackage.packageCode, detailPackage);
+        } else if (detailPackage.packageCode) {
+          // Ưu tiên bản detail (đủ benefit/pricing) nếu đã có trong suggested
+          mergedByCode.set(detailPackage.packageCode, {
+            ...mergedByCode.get(detailPackage.packageCode)!,
+            ...detailPackage
+          });
+        }
+        this.familyPackages = Array.from(mergedByCode.values()).sort(
+          (a, b) => a.validityDays - b.validityDays
+        );
 
         // Nếu không có suggested, chỉ hiển thị package hiện tại
         if (this.familyPackages.length === 0) {
