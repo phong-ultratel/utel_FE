@@ -26,11 +26,12 @@
   align-items: center;
 }
 
-.logo-text {
-  font-size: 28px;
-  font-weight: 700;
-  color: #E60012;
-  letter-spacing: 1px;
+.logo-lockup {
+  display: block;
+  height: 56px;
+  width: auto;
+  max-width: none;
+  flex-shrink: 0;
 }
 
 .nav-menu {
@@ -217,8 +218,8 @@
     padding: 0 15px;
   }
 
-  .logo-text {
-    font-size: 24px;
+  .logo-lockup {
+    height: 44px;
   }
 
   .logo-section {
@@ -341,8 +342,9 @@
 }
 
 @media (max-width: 480px) {
-  .logo-text {
-    font-size: 20px;
+  .logo-lockup {
+    height: 40px;
+    max-width: calc(100vw - 96px);
   }
 
   .search-section {
