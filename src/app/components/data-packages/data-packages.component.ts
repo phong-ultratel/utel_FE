@@ -11,6 +11,7 @@ import {
 import {CatalogFilters, CatalogService} from '../../services/catalog.service';
 import {SearchService} from '../../services/search.service';
 import {LookupStateService, LookupStatus} from '../../services/lookup-state.service';
+import {PackageActionTrackingService, PackageActionType} from '../../services/package-action-tracking.service';
 import {PackageCardDto, TelecomProviderCode, CallRaw, PackageFamilyMode} from '../../models/package.model';
 import {PackageDetailResponse, SuggestedPackageDto} from '../../models/package-detail.model';
 import {Observable, Subject, exhaustMap, finalize, map, take, takeUntil} from 'rxjs';
@@ -159,7 +160,8 @@ export class DataPackagesComponent implements OnInit, AfterViewInit, AfterViewCh
     private catalogService: CatalogService,
     private searchService: SearchService,
     private telcoService: TelcoService,
-    private lookupState: LookupStateService
+    private lookupState: LookupStateService,
+    private packageActionTracking: PackageActionTrackingService
   ) {
     this.resizeListener = () => {
       if (window.innerWidth <= 768) {
@@ -911,10 +913,10 @@ export class DataPackagesComponent implements OnInit, AfterViewInit, AfterViewCh
   }
 
   selectPackage(pkg: DisplayPackage): void {
-    // Thay vì mở payment method, mở modal detail
-    // Sử dụng requestAnimationFrame để tránh chớp nháy
+    // Nút Đăng ký hiện mở modal chi tiết; ghi nhận REGISTER, không đếm thêm VIEW_DETAIL.
+    this.trackPackageAction('REGISTER', pkg);
     requestAnimationFrame(() => {
-      this.viewDetails(pkg);
+      this.viewDetails(pkg, false);
     });
   }
 
@@ -930,7 +932,7 @@ export class DataPackagesComponent implements OnInit, AfterViewInit, AfterViewCh
       return;
     }
     event.stopPropagation();
-    this.selectPackage(pkg);
+    this.viewDetails(pkg);
   }
 
   backToPackages(): void {
@@ -946,7 +948,10 @@ export class DataPackagesComponent implements OnInit, AfterViewInit, AfterViewCh
     this.lookupError = 'Phiên tra cứu đã hết hạn. Vui lòng tra cứu lại.';
   }
 
-  viewDetails(pkg: DisplayPackage): void {
+  viewDetails(pkg: DisplayPackage, trackView = true): void {
+    if (trackView) {
+      this.trackPackageAction('VIEW_DETAIL', pkg);
+    }
     this.detailPackage = pkg;
 
     // Hiển thị modal ngay với dữ liệu local để tránh chớp nháy
@@ -1097,6 +1102,7 @@ export class DataPackagesComponent implements OnInit, AfterViewInit, AfterViewCh
     if (this.selectedFamilyPackage) {
       // Lưu package đã chọn trước khi đóng modal (vì closeDetailModal sẽ set selectedFamilyPackage = null)
       const selectedPkg = this.selectedFamilyPackage;
+      this.trackPackageAction('REGISTER', selectedPkg);
 
       // Đóng modal trước, sau đó mở payment method để tránh chớp nháy
       this.closeDetailModal();
@@ -1110,6 +1116,13 @@ export class DataPackagesComponent implements OnInit, AfterViewInit, AfterViewCh
         window.scrollTo({top: 0, behavior: 'smooth'});
       }, 150); // Đợi animation đóng modal hoàn tất (0.3s / 2)
     }
+  }
+
+  private trackPackageAction(actionType: PackageActionType, pkg: DisplayPackage | null | undefined): void {
+    if (!pkg) {
+      return;
+    }
+    this.packageActionTracking.track(actionType, pkg.packageCode, pkg.displayName || pkg.name);
   }
 
   private resolvePaymentPhoneNumber(): string {
