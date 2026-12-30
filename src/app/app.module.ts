@@ -15,6 +15,7 @@ import { PaymentResultComponent } from './components/payment-result/payment-resu
 import { CustomerComplaintModalComponent } from './components/customer-complaint-modal/customer-complaint-modal.component';
 import { BlogListComponent } from './components/blog-list/blog-list.component';
 import { BlogDetailComponent } from './components/blog-detail/blog-detail.component';
+import { SupportComponent } from './components/support/support.component';
 
 @NgModule({
   declarations: [
@@ -28,7 +29,8 @@ import { BlogDetailComponent } from './components/blog-detail/blog-detail.compon
     PaymentResultComponent,
     CustomerComplaintModalComponent,
     BlogListComponent,
-    BlogDetailComponent
+    BlogDetailComponent,
+    SupportComponent
   ],
   imports: [
     BrowserModule,

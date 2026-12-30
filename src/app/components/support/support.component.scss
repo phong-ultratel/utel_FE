@@ -1,0 +1,173 @@
+.support-page {
+  background: #f8f9fa;
+  padding: 32px 0 64px;
+  min-height: 60vh;
+}
+
+.support-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 20px;
+
+  a {
+    color: #e60012;
+  }
+}
+
+.support-hero {
+  margin-bottom: 32px;
+
+  h1 {
+    font-size: 36px;
+    margin: 0 0 10px;
+    color: #1a1a1a;
+  }
+
+  p {
+    margin: 0;
+    color: #555;
+    font-size: 16px;
+    max-width: 760px;
+  }
+}
+
+.support-section {
+  margin-bottom: 28px;
+}
+
+.support-section__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 16px;
+
+  h2 {
+    margin: 0;
+    font-size: 24px;
+  }
+
+  a {
+    color: #e60012;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+.support-status {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  color: #666;
+}
+
+.guide-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.guide-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+
+  h3 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    line-height: 1.35;
+
+    a:hover {
+      color: #e60012;
+    }
+  }
+
+  p {
+    margin: 0 0 14px;
+    color: #555;
+    font-size: 14px;
+  }
+}
+
+.guide-card__meta {
+  margin: 0 0 8px !important;
+  font-size: 13px !important;
+  color: #777 !important;
+}
+
+.guide-card__more {
+  color: #e60012;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.support-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.support-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+
+  h2 {
+    margin: 0 0 14px;
+    font-size: 22px;
+  }
+
+  p {
+    margin: 0 0 10px;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  a {
+    color: #e60012;
+  }
+}
+
+.support-complaint-btn {
+  margin-top: 8px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #e60012;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.support-card__note {
+  margin-top: 14px !important;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .support-hero h1 {
+    font-size: 28px;
+  }
+
+  .support-section__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .guide-list,
+  .support-grid {
+    grid-template-columns: 1fr;
+  }
+}

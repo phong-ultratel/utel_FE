@@ -1,0 +1,65 @@
+<section class="support-page">
+  <div class="support-container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a routerLink="/">Trang chủ</a>
+      <span aria-hidden="true">/</span>
+      <span>Hỗ trợ</span>
+    </nav>
+
+    <header class="support-hero">
+      <h1>Hỗ trợ khách hàng Ultratel</h1>
+      <p>Xem hướng dẫn đăng ký gói cước, liên hệ tổng đài hoặc gửi yêu cầu báo lỗi và khiếu nại.</p>
+    </header>
+
+    <section class="support-section" aria-labelledby="support-guides-title">
+      <div class="support-section__head">
+        <h2 id="support-guides-title">Bài viết hướng dẫn</h2>
+        <a routerLink="/blog">Xem tất cả bài viết</a>
+      </div>
+
+      <div *ngIf="loading" class="support-status">Đang tải bài viết hướng dẫn...</div>
+      <div *ngIf="!loading && posts.length === 0" class="support-status">
+        Chưa có bài viết hướng dẫn. Bạn vẫn có thể liên hệ hotline hoặc gửi khiếu nại bên dưới.
+      </div>
+
+      <div class="guide-list" *ngIf="!loading && posts.length > 0">
+        <article class="guide-card" *ngFor="let post of posts">
+          <p class="guide-card__meta">
+            <time *ngIf="post.publishedAt" [attr.datetime]="post.publishedAt">{{ formatDate(post.publishedAt) }}</time>
+            <span *ngIf="post.author"> · {{ post.author }}</span>
+          </p>
+          <h3>
+            <a [routerLink]="['/blog', post.slug]">{{ post.title }}</a>
+          </h3>
+          <p>{{ post.summary || post.seoDescription }}</p>
+          <a class="guide-card__more" [routerLink]="['/blog', post.slug]">Đọc hướng dẫn</a>
+        </article>
+      </div>
+    </section>
+
+    <div class="support-grid">
+      <section class="support-card" aria-labelledby="support-contact-title">
+        <h2 id="support-contact-title">Thông tin liên hệ</h2>
+        <p><strong>Hotline:&nbsp;</strong><a href="tel:0777755212">0777755212</a></p>
+        <p><strong>Email:&nbsp;</strong><a href="mailto:manager@ultratel.vn">manager@ultratel.vn</a></p>
+        <p><strong>Zalo:&nbsp;</strong><a href="https://zalo.me/2973562940096400133" target="_blank" rel="noopener noreferrer">Chat với Ultratel</a></p>
+        <p><strong>Địa chỉ:&nbsp;</strong>Tầng 10, Tòa nhà CEO, HH2-1, Khu đô thị Mễ Trì Hạ, Đường Phạm Hùng, Phường Từ Liêm, Thành phố Hà Nội</p>
+      </section>
+
+      <section class="support-card" aria-labelledby="support-complaint-title">
+        <h2 id="support-complaint-title">Báo lỗi và khiếu nại</h2>
+        <p>Nếu giao dịch chưa thành công, gói chưa được cộng hoặc bạn cần phản ánh dịch vụ, hãy gửi yêu cầu để Ultratel tiếp nhận và xử lý.</p>
+        <button type="button" class="support-complaint-btn" (click)="openComplaint()">Báo lỗi / Khiếu nại</button>
+        <p class="support-card__note">
+          Xem thêm
+          <a href="#" (click)="openComplaintPolicy($event)">quy trình giải quyết khiếu nại</a>.
+        </p>
+      </section>
+    </div>
+  </div>
+</section>
+
+<app-customer-complaint-modal
+  [(visible)]="complaintVisible"
+  [defaults]="complaintDefaults"
+></app-customer-complaint-modal>

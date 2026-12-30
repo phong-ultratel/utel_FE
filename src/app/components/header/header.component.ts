@@ -47,12 +47,4 @@ export class HeaderComponent implements OnInit {
     }
     goLookup();
   }
-
-  scrollToFooter(): void {
-    this.closeMenu();
-    const contactInfo = document.getElementById('contact-info');
-    if (contactInfo) {
-      contactInfo.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
 }
