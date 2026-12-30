@@ -16,6 +16,7 @@ import {PackageCardDto, TelecomProviderCode, CallRaw, PackageFamilyMode} from '.
 import {PackageDetailResponse, SuggestedPackageDto} from '../../models/package-detail.model';
 import {Observable, Subject, exhaustMap, finalize, map, take, takeUntil} from 'rxjs';
 import {TelcoService, TelcoLookupResponse, TelecomPackageDto} from '../../services/telco.service';
+import {SeoService} from '../../services/seo.service';
 
 // Interface tương thích với template hiện tại
 interface DisplayPackage extends PackageCardDto {
@@ -161,7 +162,8 @@ export class DataPackagesComponent implements OnInit, AfterViewInit, AfterViewCh
     private searchService: SearchService,
     private telcoService: TelcoService,
     private lookupState: LookupStateService,
-    private packageActionTracking: PackageActionTrackingService
+    private packageActionTracking: PackageActionTrackingService,
+    private seo: SeoService
   ) {
     this.resizeListener = () => {
       if (window.innerWidth <= 768) {
@@ -176,6 +178,7 @@ export class DataPackagesComponent implements OnInit, AfterViewInit, AfterViewCh
   }
 
   ngOnInit(): void {
+    this.seo.setHome();
     this.lookupStatus$ = this.lookupState.getStatus();
     this.lookedUpPhoneDisplay$ = this.lookupState.getLookedUpPhoneDisplay();
     this.lookedUpProviderName$ = this.lookupState.getLookedUpProviderName();

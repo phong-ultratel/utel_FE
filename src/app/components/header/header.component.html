@@ -1,7 +1,7 @@
 <header class="header">
   <div class="header-container">
     <div class="logo-section">
-      <a href="/" class="logo" aria-label="Ultratel - Trang chủ">
+      <a routerLink="/" class="logo" aria-label="Ultratel - Trang chủ">
         <img
           src="assets/images/logo-ultratel-header.png"
           alt="Ultratel"
@@ -13,22 +13,20 @@
 
     <nav id="main-nav" class="nav-menu" [class.menu-open]="isMenuOpen" [attr.aria-hidden]="!isMenuOpen">
       <ul class="nav-list">
-        <li><a href="#" class="nav-link active">Gói cước di động</a></li>
-        <!-- Tạm ẩn: Internet, Truyền hình, Dịch vụ
-        <li><a href="#" class="nav-link">Internet<span class="coming-soon-badge">Soon</span></a></li>
-        <li><a href="#" class="nav-link">Truyền hình<span class="coming-soon-badge">Soon</span></a></li>
-        <li><a href="#" class="nav-link">Dịch vụ<span class="coming-soon-badge">Soon</span></a></li>
-        -->
+        <li>
+          <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link" (click)="closeMenu()">Gói cước di động</a>
+        </li>
+        <li>
+          <a routerLink="/blog" routerLinkActive="active" class="nav-link" (click)="closeMenu()">Blog</a>
+        </li>
         <li><a href="#" class="nav-link" (click)="scrollToFooter(); $event.preventDefault()">Hỗ trợ</a></li>
       </ul>
     </nav>
 
     <div class="header-actions">
-      <!-- Trước khi tra cứu: nút Tra cứu (scroll xuống form) -->
       <ng-container *ngIf="(lookupStatus$ | async) !== 'success'">
         <button type="button" class="btn-login" (click)="scrollToLookup()">Tra cứu</button>
       </ng-container>
-      <!-- Sau khi tra cứu thành công: chỉ hiện số điện thoại -->
       <div *ngIf="(lookupStatus$ | async) === 'success'" class="header-subscriber-phone-only">
         {{ lookedUpPhoneDisplay$ | async }}
       </div>

@@ -3,3 +3,4 @@ Allow: /
 Disallow: /payment-result
 
 Sitemap: https://ultratel.vn/sitemap.xml
+Sitemap: https://admin.ultratel.vn/api/public/blog/sitemap.xml

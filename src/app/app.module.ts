@@ -13,6 +13,8 @@ import { PaymentMethodComponent } from './components/payment-method/payment-meth
 import { TermsPoliciesComponent } from './components/terms-policies/terms-policies.component';
 import { PaymentResultComponent } from './components/payment-result/payment-result.component';
 import { CustomerComplaintModalComponent } from './components/customer-complaint-modal/customer-complaint-modal.component';
+import { BlogListComponent } from './components/blog-list/blog-list.component';
+import { BlogDetailComponent } from './components/blog-detail/blog-detail.component';
 
 @NgModule({
   declarations: [
@@ -24,7 +26,9 @@ import { CustomerComplaintModalComponent } from './components/customer-complaint
     PaymentMethodComponent,
     TermsPoliciesComponent,
     PaymentResultComponent,
-    CustomerComplaintModalComponent
+    CustomerComplaintModalComponent,
+    BlogListComponent,
+    BlogDetailComponent
   ],
   imports: [
     BrowserModule,

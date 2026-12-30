@@ -1,0 +1,49 @@
+<section class="blog-page">
+  <div class="blog-container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a routerLink="/">Trang chủ</a>
+      <span aria-hidden="true">/</span>
+      <span>Blog</span>
+    </nav>
+
+    <header class="blog-hero">
+      <h1>Blog Ultratel</h1>
+      <p>Tin tức, hướng dẫn đăng ký gói cước và mẹo sử dụng dịch vụ viễn thông.</p>
+    </header>
+
+    <div *ngIf="loading" class="blog-status">Đang tải bài viết...</div>
+    <div *ngIf="!loading && posts.length === 0" class="blog-status">Chưa có bài viết nào được xuất bản.</div>
+
+    <div class="blog-grid" *ngIf="!loading && posts.length > 0">
+      <article class="blog-card" *ngFor="let post of posts">
+        <a class="blog-card__media" [routerLink]="['/blog', post.slug]" [attr.aria-label]="post.title">
+          <img
+            *ngIf="post.thumbnailUrl"
+            [src]="post.thumbnailUrl"
+            [alt]="post.title"
+            width="640"
+            height="360"
+            loading="lazy">
+          <div *ngIf="!post.thumbnailUrl" class="blog-card__placeholder" aria-hidden="true">Ultratel</div>
+        </a>
+        <div class="blog-card__body">
+          <p class="blog-card__meta">
+            <time *ngIf="post.publishedAt" [attr.datetime]="post.publishedAt">{{ formatDate(post.publishedAt) }}</time>
+            <span *ngIf="post.author"> · {{ post.author }}</span>
+          </p>
+          <h2 class="blog-card__title">
+            <a [routerLink]="['/blog', post.slug]">{{ post.title }}</a>
+          </h2>
+          <p class="blog-card__summary">{{ post.summary || post.seoDescription }}</p>
+          <a class="blog-card__more" [routerLink]="['/blog', post.slug]">Đọc tiếp</a>
+        </div>
+      </article>
+    </div>
+
+    <nav class="blog-pagination" *ngIf="totalPages > 1" aria-label="Phân trang blog">
+      <button type="button" (click)="goToPage(page)" [disabled]="page === 0">Trước</button>
+      <span>Trang {{ page + 1 }} / {{ totalPages }}</span>
+      <button type="button" (click)="goToPage(page + 2)" [disabled]="page + 1 >= totalPages">Sau</button>
+    </nav>
+  </div>
+</section>

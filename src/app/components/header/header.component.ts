@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { LookupStateService, LookupStatus } from '../../services/lookup-state.service';
 
@@ -12,7 +13,7 @@ export class HeaderComponent implements OnInit {
   lookupStatus$!: Observable<LookupStatus>;
   lookedUpPhoneDisplay$!: Observable<string | null>;
 
-  constructor(private lookupState: LookupStateService) {}
+  constructor(private lookupState: LookupStateService, private router: Router) {}
 
   ngOnInit(): void {
     this.lookupStatus$ = this.lookupState.getStatus();
@@ -23,18 +24,32 @@ export class HeaderComponent implements OnInit {
     this.isMenuOpen = !this.isMenuOpen;
   }
 
+  closeMenu(): void {
+    this.isMenuOpen = false;
+  }
+
   scrollToLookup(): void {
-    const section = document.getElementById('lookup-section');
-    if (section) {
-      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    this.closeMenu();
+    const goLookup = () => {
+      const section = document.getElementById('lookup-section');
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      setTimeout(() => {
+        const input = document.getElementById('lookup-input') as HTMLInputElement | null;
+        input?.focus();
+      }, 300);
+    };
+
+    if (this.router.url.split('?')[0] !== '/') {
+      this.router.navigate(['/']).then(() => setTimeout(goLookup, 150));
+      return;
     }
-    setTimeout(() => {
-      const input = document.getElementById('lookup-input') as HTMLInputElement | null;
-      input?.focus();
-    }, 300);
+    goLookup();
   }
 
   scrollToFooter(): void {
+    this.closeMenu();
     const contactInfo = document.getElementById('contact-info');
     if (contactInfo) {
       contactInfo.scrollIntoView({ behavior: 'smooth', block: 'start' });

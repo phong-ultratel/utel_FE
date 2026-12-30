@@ -6,6 +6,7 @@ import { switchMap, catchError } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
 import { LookupStateService } from '../../services/lookup-state.service';
 import { CustomerComplaintDefaults } from '../customer-complaint-modal/customer-complaint-modal.component';
+import { SeoService } from '../../services/seo.service';
 
 /** Phản hồi GET /public/orders/{token}/status */
 export interface PublicOrderStatus {
@@ -56,10 +57,17 @@ export class PaymentResultComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     private http: HttpClient,
     private lookupState: LookupStateService,
-    private router: Router
+    private router: Router,
+    private seo: SeoService
   ) {}
 
   ngOnInit(): void {
+    this.seo.update({
+      title: 'Kết quả giao dịch',
+      description: 'Kết quả thanh toán đơn hàng Ultratel.',
+      canonicalPath: '/payment-result',
+      robots: 'noindex,nofollow'
+    });
     this.route.queryParamMap.subscribe((params) => {
       this.accessToken = (params.get('token') || '').trim() || null;
       const flow = params.get('paymentFlow');

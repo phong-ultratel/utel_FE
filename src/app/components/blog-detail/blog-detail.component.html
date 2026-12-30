@@ -1,0 +1,50 @@
+<section class="blog-detail-page">
+  <div class="blog-detail-container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a routerLink="/">Trang chủ</a>
+      <span aria-hidden="true">/</span>
+      <a routerLink="/blog">Blog</a>
+      <span aria-hidden="true" *ngIf="post">/</span>
+      <span *ngIf="post">{{ post.title }}</span>
+    </nav>
+
+    <div *ngIf="loading" class="blog-status">Đang tải bài viết...</div>
+
+    <div *ngIf="!loading && notFound" class="blog-status">
+      <h1>Không tìm thấy bài viết</h1>
+      <p>Bài viết không tồn tại hoặc đã được gỡ.</p>
+      <a routerLink="/blog">Quay lại Blog</a>
+    </div>
+
+    <article *ngIf="!loading && post" class="blog-article" itemscope itemtype="https://schema.org/BlogPosting">
+      <header class="blog-article__header">
+        <h1 itemprop="headline">{{ post.title }}</h1>
+        <p class="blog-article__meta">
+          <time *ngIf="post.publishedAt" [attr.datetime]="post.publishedAt" itemprop="datePublished">{{ formatDate(post.publishedAt) }}</time>
+          <span *ngIf="post.author"> · <span itemprop="author">{{ post.author }}</span></span>
+        </p>
+      </header>
+
+      <figure *ngIf="post.thumbnailUrl" class="blog-article__cover">
+        <img [src]="post.thumbnailUrl" [alt]="post.title" itemprop="image" width="1200" height="630">
+      </figure>
+
+      <p *ngIf="post.summary" class="blog-article__summary" itemprop="description">{{ post.summary }}</p>
+
+      <div class="blog-article__content" itemprop="articleBody" [innerHTML]="contentHtml"></div>
+    </article>
+
+    <aside *ngIf="related.length > 0" class="related-posts" aria-label="Bài viết liên quan">
+      <h2>Bài viết liên quan</h2>
+      <div class="related-grid">
+        <a class="related-card" *ngFor="let item of related" [routerLink]="['/blog', item.slug]">
+          <img *ngIf="item.thumbnailUrl" [src]="item.thumbnailUrl" [alt]="item.title" loading="lazy" width="320" height="180">
+          <div>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.summary }}</p>
+          </div>
+        </a>
+      </div>
+    </aside>
+  </div>
+</section>
