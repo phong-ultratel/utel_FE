@@ -20,6 +20,7 @@
       <header class="blog-article__header">
         <h1 itemprop="headline">{{ post.title }}</h1>
         <p class="blog-article__meta">
+          <span *ngIf="categoryLabel(post.category)" class="blog-article__category">{{ categoryLabel(post.category) }}</span>
           <time *ngIf="post.publishedAt" [attr.datetime]="post.publishedAt" itemprop="datePublished">{{ formatDate(post.publishedAt) }}</time>
           <span *ngIf="post.author"> · <span itemprop="author">{{ post.author }}</span></span>
         </p>

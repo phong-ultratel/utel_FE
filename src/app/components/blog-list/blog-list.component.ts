@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { BlogService, PublicBlogPost } from '../../services/blog.service';
+import { BlogService, BlogPostCategory, PublicBlogPost, getBlogPostCategoryLabel } from '../../services/blog.service';
 import { SeoService } from '../../services/seo.service';
 
 @Component({
@@ -14,6 +14,7 @@ export class BlogListComponent implements OnInit {
   page = 0;
   size = 9;
   total = 0;
+  category: BlogPostCategory | null = null;
 
   constructor(
     private blogService: BlogService,
@@ -26,6 +27,8 @@ export class BlogListComponent implements OnInit {
     this.route.queryParamMap.subscribe(params => {
       const pageParam = Number(params.get('page') || '1');
       this.page = Number.isFinite(pageParam) && pageParam > 0 ? pageParam - 1 : 0;
+      const categoryParam = (params.get('category') || '').toUpperCase();
+      this.category = categoryParam === 'GUIDE' || categoryParam === 'NEWS' ? categoryParam : null;
       this.load();
     });
   }
@@ -38,7 +41,18 @@ export class BlogListComponent implements OnInit {
     if (page < 1 || page > this.totalPages) {
       return;
     }
-    this.router.navigate(['/blog'], { queryParams: page === 1 ? {} : { page } });
+    const queryParams: { page?: number; category?: string } = {};
+    if (page > 1) {
+      queryParams.page = page;
+    }
+    if (this.category) {
+      queryParams.category = this.category;
+    }
+    this.router.navigate(['/blog'], { queryParams });
+  }
+
+  categoryLabel(category?: string): string {
+    return getBlogPostCategoryLabel(category);
   }
 
   formatDate(value?: string): string {
@@ -54,7 +68,7 @@ export class BlogListComponent implements OnInit {
 
   private load(): void {
     this.loading = true;
-    this.blogService.getPosts(this.page, this.size).subscribe(result => {
+    this.blogService.getPosts(this.page, this.size, this.category).subscribe(result => {
       this.posts = result.items || [];
       this.total = result.total || 0;
       this.loading = false;
@@ -64,9 +78,17 @@ export class BlogListComponent implements OnInit {
 
   private applySeo(): void {
     const pageLabel = this.page > 0 ? ` - Trang ${this.page + 1}` : '';
-    const canonicalPath = this.page > 0 ? `/blog?page=${this.page + 1}` : '/blog';
+    const categoryLabel = this.category === 'GUIDE' ? 'Hướng dẫn' : this.category === 'NEWS' ? 'Tin tức' : '';
+    const query: string[] = [];
+    if (this.category) {
+      query.push(`category=${this.category}`);
+    }
+    if (this.page > 0) {
+      query.push(`page=${this.page + 1}`);
+    }
+    const canonicalPath = query.length > 0 ? `/blog?${query.join('&')}` : '/blog';
     this.seo.update({
-      title: `Blog tin tức và hướng dẫn gói cước${pageLabel}`,
+      title: `${categoryLabel ? `Blog ${categoryLabel.toLowerCase()}` : 'Blog tin tức và hướng dẫn gói cước'}${pageLabel}`,
       description: 'Cập nhật tin tức, hướng dẫn đăng ký gói data và mẹo sử dụng dịch vụ viễn thông Ultratel.',
       canonicalPath,
       type: 'website',

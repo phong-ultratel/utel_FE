@@ -4,6 +4,8 @@ import { Observable, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 
+export type BlogPostCategory = 'GUIDE' | 'NEWS';
+
 export interface PublicBlogPost {
   slug: string;
   title: string;
@@ -11,6 +13,7 @@ export interface PublicBlogPost {
   content?: string;
   thumbnailUrl?: string;
   author?: string;
+  category?: BlogPostCategory | string;
   publishedAt?: string;
   updatedAt?: string;
   seoTitle?: string;
@@ -24,6 +27,17 @@ export interface PublicBlogPostPage {
   size: number;
 }
 
+export function getBlogPostCategoryLabel(category?: string | null): string {
+  switch (category) {
+    case 'GUIDE':
+      return 'Hướng dẫn';
+    case 'NEWS':
+      return 'Tin tức';
+    default:
+      return '';
+  }
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -32,8 +46,11 @@ export class BlogService {
 
   constructor(private http: HttpClient) {}
 
-  getPosts(page = 0, size = 9): Observable<PublicBlogPostPage> {
-    const params = new HttpParams().set('page', String(page)).set('size', String(size));
+  getPosts(page = 0, size = 9, category?: BlogPostCategory | string | null): Observable<PublicBlogPostPage> {
+    let params = new HttpParams().set('page', String(page)).set('size', String(size));
+    if (category) {
+      params = params.set('category', category);
+    }
     return this.http.get<PublicBlogPostPage>(this.baseUrl, { params }).pipe(
       catchError(() => of({ items: [], total: 0, page, size }))
     );

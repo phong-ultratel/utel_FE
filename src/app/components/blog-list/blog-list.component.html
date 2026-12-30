@@ -7,8 +7,15 @@
     </nav>
 
     <header class="blog-hero">
-      <h1>Blog Ultratel</h1>
-      <p>Tin tức, hướng dẫn đăng ký gói cước và mẹo sử dụng dịch vụ viễn thông.</p>
+      <h1>{{ category === 'GUIDE' ? 'Bài viết hướng dẫn' : category === 'NEWS' ? 'Tin tức Ultratel' : 'Blog Ultratel' }}</h1>
+      <p *ngIf="!category">Tin tức, hướng dẫn đăng ký gói cước và mẹo sử dụng dịch vụ viễn thông.</p>
+      <p *ngIf="category === 'GUIDE'">Hướng dẫn đăng ký gói data và sử dụng dịch vụ Ultratel.</p>
+      <p *ngIf="category === 'NEWS'">Tin tức và thông tin mới từ Ultratel.</p>
+      <p class="blog-filters">
+        <a routerLink="/blog" [class.active]="!category">Tất cả</a>
+        <a routerLink="/blog" [queryParams]="{ category: 'GUIDE' }" [class.active]="category === 'GUIDE'">Hướng dẫn</a>
+        <a routerLink="/blog" [queryParams]="{ category: 'NEWS' }" [class.active]="category === 'NEWS'">Tin tức</a>
+      </p>
     </header>
 
     <div *ngIf="loading" class="blog-status">Đang tải bài viết...</div>
@@ -28,6 +35,7 @@
         </a>
         <div class="blog-card__body">
           <p class="blog-card__meta">
+            <span *ngIf="categoryLabel(post.category)" class="blog-card__category">{{ categoryLabel(post.category) }}</span>
             <time *ngIf="post.publishedAt" [attr.datetime]="post.publishedAt">{{ formatDate(post.publishedAt) }}</time>
             <span *ngIf="post.author"> · {{ post.author }}</span>
           </p>

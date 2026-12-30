@@ -25,7 +25,7 @@ export class SupportComponent implements OnInit {
 
   ngOnInit(): void {
     this.applySeo();
-    this.blogService.getPosts(0, 6).subscribe(result => {
+    this.blogService.getPosts(0, 6, 'GUIDE').subscribe(result => {
       this.posts = result.items || [];
       this.loading = false;
       this.applySeo();

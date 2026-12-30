@@ -39,6 +39,28 @@
   }
 }
 
+.blog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 0;
+
+  a {
+    border: 1px solid #ddd;
+    border-radius: 999px;
+    padding: 6px 14px;
+    color: #444;
+    background: #fff;
+    font-size: 14px;
+
+    &.active {
+      border-color: #e60012;
+      color: #e60012;
+      font-weight: 600;
+    }
+  }
+}
+
 .blog-status {
   background: #fff;
   border-radius: 12px;
@@ -97,6 +119,13 @@
   margin: 0 0 8px;
   font-size: 13px;
   color: #777;
+}
+
+.blog-card__category {
+  display: inline-block;
+  margin-right: 8px;
+  color: #e60012;
+  font-weight: 600;
 }
 
 .blog-card__title {

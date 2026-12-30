@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { BlogService, PublicBlogPost } from '../../services/blog.service';
+import { BlogService, PublicBlogPost, getBlogPostCategoryLabel } from '../../services/blog.service';
 import { SeoService } from '../../services/seo.service';
 
 @Component({
@@ -33,6 +33,10 @@ export class BlogDetailComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.sub?.unsubscribe();
+  }
+
+  categoryLabel(category?: string): string {
+    return getBlogPostCategoryLabel(category);
   }
 
   formatDate(value?: string): string {

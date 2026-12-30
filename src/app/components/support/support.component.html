@@ -14,7 +14,7 @@
     <section class="support-section" aria-labelledby="support-guides-title">
       <div class="support-section__head">
         <h2 id="support-guides-title">Bài viết hướng dẫn</h2>
-        <a routerLink="/blog">Xem tất cả bài viết</a>
+        <a routerLink="/blog" [queryParams]="{ category: 'GUIDE' }">Xem tất cả bài viết</a>
       </div>
 
       <div *ngIf="loading" class="support-status">Đang tải bài viết hướng dẫn...</div>
