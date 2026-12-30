@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { AfterViewChecked, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { BlogService, PublicBlogPost, getBlogPostCategoryLabel } from '../../services/blog.service';
@@ -9,7 +9,9 @@ import { SeoService } from '../../services/seo.service';
   templateUrl: './blog-detail.component.html',
   styleUrls: ['./blog-detail.component.scss']
 })
-export class BlogDetailComponent implements OnInit, OnDestroy {
+export class BlogDetailComponent implements OnInit, OnDestroy, AfterViewChecked {
+  @ViewChild('articleContent') articleContent?: ElementRef<HTMLElement>;
+
   post: PublicBlogPost | null = null;
   related: PublicBlogPost[] = [];
   loading = true;
@@ -17,6 +19,7 @@ export class BlogDetailComponent implements OnInit, OnDestroy {
   contentHtml = '';
 
   private sub?: Subscription;
+  private embedsEnhanced = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -33,6 +36,10 @@ export class BlogDetailComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.sub?.unsubscribe();
+  }
+
+  ngAfterViewChecked(): void {
+    this.enhanceYoutubeEmbeds();
   }
 
   categoryLabel(category?: string): string {
@@ -55,6 +62,8 @@ export class BlogDetailComponent implements OnInit, OnDestroy {
     this.notFound = false;
     this.post = null;
     this.related = [];
+    this.contentHtml = '';
+    this.embedsEnhanced = false;
     this.blogService.getPost(slug).subscribe(post => {
       this.loading = false;
       if (!post) {
@@ -69,11 +78,42 @@ export class BlogDetailComponent implements OnInit, OnDestroy {
       }
       this.post = post;
       this.contentHtml = post.content || '';
+      this.embedsEnhanced = false;
       this.applySeo(post);
       this.blogService.getRelated(post.slug, 3).subscribe(items => {
         this.related = items;
       });
     });
+  }
+
+  private enhanceYoutubeEmbeds(): void {
+    const host = this.articleContent?.nativeElement;
+    if (!host || this.embedsEnhanced || !this.contentHtml) {
+      return;
+    }
+    const figures = Array.from(host.querySelectorAll('figure.blog-video--youtube'));
+    figures.forEach(figure => {
+      if (figure.querySelector('iframe')) {
+        return;
+      }
+      const anchor = figure.querySelector('a');
+      const videoId = this.extractYoutubeId(anchor?.getAttribute('href') || figure.textContent || '');
+      if (!videoId) {
+        return;
+      }
+      const iframe = document.createElement('iframe');
+      iframe.setAttribute('src', `https://www.youtube-nocookie.com/embed/${videoId}`);
+      iframe.setAttribute('title', 'Video YouTube');
+      iframe.setAttribute('allowfullscreen', 'true');
+      iframe.setAttribute('loading', 'lazy');
+      figure.insertBefore(iframe, figure.firstChild);
+    });
+    this.embedsEnhanced = true;
+  }
+
+  private extractYoutubeId(value: string): string | null {
+    const match = value.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+    return match ? match[1] : null;
   }
 
   private applySeo(post: PublicBlogPost): void {

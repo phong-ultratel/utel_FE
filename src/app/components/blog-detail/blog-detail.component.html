@@ -32,7 +32,7 @@
 
       <p *ngIf="post.summary" class="blog-article__summary" itemprop="description">{{ post.summary }}</p>
 
-      <div class="blog-article__content" itemprop="articleBody" [innerHTML]="contentHtml"></div>
+      <div #articleContent class="blog-article__content" itemprop="articleBody" [innerHTML]="contentHtml"></div>
     </article>
 
     <aside *ngIf="related.length > 0" class="related-posts" aria-label="Bài viết liên quan">
